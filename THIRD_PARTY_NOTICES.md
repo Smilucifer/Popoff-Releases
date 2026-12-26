@@ -2,7 +2,7 @@
 
 ## 版权声明 / Copyright
 
-**Copyright © 2026 InBlu / Popoff. All rights reserved.**
+**Copyright © 2026 Smilucifer / Popoff. All rights reserved.**
 
 Popoff 应用程序本体（包括但不限于源代码、界面设计与交互、图标及品牌视觉资产）受著作权法保护，保留所有权利。未经书面许可，不得对 Popoff 本体进行再分发、反编译或商业转售。
 
