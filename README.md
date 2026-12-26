@@ -112,7 +112,7 @@
 ## 版权、开源许可与免责声明
 
 ### 版权声明
-**Copyright © 2026 InBlu / Popoff. All rights reserved.**
+**Copyright © 2026 Smilucifer / Popoff. All rights reserved.**
 
 ### 捆绑的开源运行时许可
 Popoff 安装包内以独立子进程形式附带以下未修改的第三方开源组件，其权利与义务受各自开源许可证约束：
