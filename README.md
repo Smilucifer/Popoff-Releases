@@ -8,7 +8,7 @@
 [![Capture](https://img.shields.io/badge/Capture-WGC%20%E9%9B%B6%E6%B3%A8%E5%85%A5-10B981?style=flat-square)](https://github.com/Smilucifer/Popoff-Releases/releases/latest)
 [![Encoder](https://img.shields.io/badge/Encoder-NVENC%20%7C%20AMF%20%7C%20QSV%20%7C%20x264-76B900?style=flat-square)](https://github.com/Smilucifer/Popoff-Releases/releases/latest)
 [![Updater](https://img.shields.io/badge/Updater-%E5%86%85%E7%BD%AE%E8%87%AA%E5%8A%A8%E6%9B%B4%E6%96%B0-6366F1?style=flat-square)](https://github.com/Smilucifer/Popoff-Releases/releases/latest)
-[![Release](https://img.shields.io/badge/Version-v0.3.1-E5A93C?style=flat-square)](https://github.com/Smilucifer/Popoff-Releases/releases/latest)
+[![Release](https://img.shields.io/badge/Version-v0.3.2-E5A93C?style=flat-square)](https://github.com/Smilucifer/Popoff-Releases/releases/latest)
 
 [立即下载最新版](https://github.com/Smilucifer/Popoff-Releases/releases/latest) · [界面预览](#界面预览) · [核心特性](#核心特性) · [下载安装与校验](#下载安装与校验) · [更新日志](#版本更新日志摘要)
 
@@ -40,7 +40,8 @@
 - 即时回放模式可保留最近 30、60 或 120 秒的画面，按热键即可保存到片段库。
 
 ### 2. 英雄联盟深度适配与多游戏支持
-- **英雄联盟（LOL）自动识别与高光标记**：自动检测对局开始与结束，精准记录击杀、多杀、助攻、推塔、胜利、大招释放与 APM 操作强度曲线；支持 **全对局录制** 与 **自动高光切段** 双模式自由切换。
+- **英雄联盟自动录制**支持全对局和自动高光两种模式。读条时提前采集，游戏时钟同步后定位开局。若中途开录，只保留实际录到的画面。
+- **第一段高光从哪里开始？** 如果首次触发高光的击杀发生在 00:06，片段从 00:00 开始。如果发生在 00:40，片段从 00:30 开始。需要回看整个开局时，请选择「全对局录制」。
 - **多游戏通用录制**：支持自定义监控游戏列表，可按游戏独立配置「窗口出现自动开录」或「热键手动启停（默认 `F9`）」。
 - **全局热键书签**：局内随时按下书签热键（默认 `F8`，可自定义）打点标记精彩操作，搭配极轻本地提示音，全屏盲按也能确认生效。
 
@@ -64,7 +65,7 @@
 
 ### 下载与安装
 1. 前往本仓库 [**Releases 页面**](https://github.com/Smilucifer/Popoff-Releases/releases/latest)。
-2. 下载 [Popoff_0.3.1_x64-setup.exe](https://github.com/Smilucifer/Popoff-Releases/releases/download/v0.3.1/Popoff_0.3.1_x64-setup.exe)。
+2. 下载 [Popoff_0.3.2_x64-setup.exe](https://github.com/Smilucifer/Popoff-Releases/releases/download/v0.3.2/Popoff_0.3.2_x64-setup.exe)。
 3. 双击运行安装向导完成安装即可使用；已安装旧版本可直接运行新安装包覆盖升级，或在 Popoff 设置中直接点击检查更新完成一键静默升级。
 
 ### 安装包 SHA-256 完整性校验
@@ -72,7 +73,7 @@
 
 ```powershell
 # 计算本地下载安装包的 SHA-256（将文件名替换为实际下载的版本）
-(Get-FileHash .\Popoff_0.3.1_x64-setup.exe -Algorithm SHA256).Hash.ToLower()
+(Get-FileHash .\Popoff_0.3.2_x64-setup.exe -Algorithm SHA256).Hash.ToLower()
 
 # 与同版本 Release 页面说明或 latest.json 中的 sha256 字段比对，完全一致即可放心安装
 ```
@@ -96,18 +97,16 @@
 
 ## 版本更新日志摘要
 
-**v0.3.1** · 2026-12-30
+**v0.3.2** · 2027-01-01
 
-> Popoff v0.3.1 修复了录像可能被误删、英雄联盟自动开录延迟和剪辑起点偏移的问题。即时回放入库失败后可在下次启动时重试，录像库较大时启动也更快。
+> Popoff v0.3.2 改进了英雄联盟开局录制。全对局录像按游戏时钟对齐 00:00，第一段高光和后续片段都沿用原来的事件裁剪规则。
 
-- 修复 Windows 安装包中 OBS 运行时目录层级丢失的问题，避免未单独安装 OBS 的电脑找不到内置录制引擎。
-- 配额清理按现存录像和高光切片的实际大小计算。缺失文件不再挤占配额，无法确认文件状态时暂停配额清理。
-- 启动时只清理本次启动前留下、且未被录像库或恢复任务引用的空白临时录像，保留异常中断留下的非空原片。
-- 即时回放读取时长或入库失败时保留文件并提示路径。成功记录恢复任务后，下次启动会自动重试入库。
-- 自动高光切分不完整时保留全程录像和已生成的片段，显示成功数量。计划内的片段全部验证并入库后才清理原片。
-- 英雄联盟客户端与游戏内接口持续不可用时，同一游戏进程等待 90 秒后自动开录。正常读条期间不会提前触发。
-- 修复去麦试听和无损导出从前一个关键帧开始的问题，试听打点与原片对齐，片段库优先显示实际成片时长。
-- 优化启动时的媒体目录去重，让录像列表与空间统计复用同一次文件检查，减少大型录像库的重复扫描。
+- 自动录制在读条期间提前采集画面，给录制引擎留出启动时间。启动超时后会更快重试，减少开局漏录。
+- 自动高光仍保留事件前 10 秒、后 8 秒的画面，最早从游戏 00:00 开始。中途开录或重连时，录制前发生的事件不会堆在视频起点。
+- 同步游戏时钟前暂存 F8 书签。读条时的书签定位到开局，开局后的书签按实际时间定位。APM 统计也会排除读条期间的键鼠操作。
+- 游戏事件接口失联时，保留整局录像和已识别的高光。整局去读条改为后台处理，减少对下一局开录的影响。
+- 裁剪结果通过检查并成功入库后才清理原片。处理意外中断时，下次启动会尝试恢复原片。
+- 录制引擎启动期间会暂停应用更新安装和管理员重启，避免打断开录。
 
 ---
 
